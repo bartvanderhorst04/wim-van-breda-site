@@ -198,9 +198,54 @@ a:active{color:#111214}
 [data-tlscroll][data-dragging]{cursor:grabbing;scroll-behavior:auto}
 @media (max-width:1000px){[data-brandteaser]{grid-template-columns:1fr 1fr!important}}
 @media (max-width:620px){[data-brandteaser]{grid-template-columns:1fr!important}}
-[data-newsteaser]{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:1000px){[data-newsteaser]{grid-template-columns:1fr 1fr!important}}
-@media (max-width:620px){[data-newsteaser]{grid-template-columns:1fr!important}}
+/* Nieuwsoverzicht — redactionele indeling. Alles gescoped op [data-newsx]
+   (alleen aanwezig op /nieuws/), dus geen effect op andere pagina's of op de
+   productkaarten. Geen radius, geen schaduw, geen nieuwe animaties: alleen de
+   bestaande "Lees meer"-hover (rood + pijl 4px) via CSS i.p.v. JS. */
+[data-newsx] [data-nx-filter]{display:flex;gap:30px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-bottom:1px solid #E6E3DD;margin:0 0 44px}
+[data-newsx] [data-nx-filter]::-webkit-scrollbar{display:none}
+[data-newsx] [data-nx-cat]{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;margin:0 0 -1px;padding:16px 0 13px;cursor:pointer;color:#1A1A1A;font:500 14px/1 'Archivo',sans-serif;white-space:nowrap}
+[data-newsx] [data-nx-cat]:not([aria-pressed="true"]):hover{border-bottom-color:#D9D5CD}
+[data-newsx] [data-nx-cat][aria-pressed="true"]{border-bottom-color:#FBAE00;font-weight:600}
+[data-newsx] [data-nx-top]{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:48px;align-items:start}
+[data-newsx] [data-nx-side]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
+[data-newsx] [data-nx-grid]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 28px}
+[data-newsx] [data-nx-card]{display:flex;flex-direction:column;color:#1A1A1A;text-decoration:none}
+[data-newsx] [data-nx-img]{width:100%;aspect-ratio:16/10;overflow:hidden;background:#EDEAE4}
+[data-newsx] [data-nx-meta]{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:18px;font:500 11px/1.3 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7C766A}
+[data-newsx] [data-nx-catlabel]{color:#C00020}
+[data-newsx] [data-nx-card] h2,[data-newsx] [data-nx-card] h3{margin:10px 0 0;color:#1A1A1A;font:600 18px/1.3 Archivo,sans-serif;letter-spacing:-.005em}
+[data-newsx] [data-nx-side] h2{font-size:16px;line-height:1.32}
+[data-newsx] [data-nx-feat] h2{margin-top:14px;font-size:clamp(22px,2.1vw,30px);line-height:1.16;letter-spacing:-.018em}
+[data-newsx] [data-nx-intro]{margin:14px 0 0;font:400 16px/1.7 'Archivo',sans-serif;color:#43413C}
+[data-newsx] [data-nx-more]{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font:600 13px/1 'Archivo',sans-serif;color:#1A1A1A;transition:color .24s}
+[data-newsx] [data-nx-arrow]{color:#FBAE00;transition:transform .24s cubic-bezier(.2,.7,.3,1)}
+[data-newsx] [data-nx-card]:hover [data-nx-more]{color:#E1021D}
+[data-newsx] [data-nx-card]:hover [data-nx-arrow]{transform:translateX(4px)}
+[data-newsx] [data-nx-h]{margin:76px 0 34px;padding-top:30px;border-top:1px solid #E6E3DD;color:#1A1A1A;font:600 clamp(20px,2vw,26px)/1.2 Archivo,sans-serif;letter-spacing:-.015em}
+[data-newsx] [data-nx-h][data-first="true"]{margin-top:0;padding-top:0;border-top:0}
+[data-newsx] [data-nx-pag]{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+[data-newsx] [data-nx-pg]{min-width:40px;height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#F4F2EE;border:1px solid #E2DED7;color:#1A1A1A;font:600 13px/1 'Archivo',sans-serif;cursor:pointer;transition:border-color .2s}
+[data-newsx] [data-nx-pg]:hover:not(:disabled){border-color:#1A1A1A}
+[data-newsx] [data-nx-pg][aria-current="page"]{background:#FBAE00;border-color:#FBAE00;cursor:default}
+[data-newsx] [data-nx-pg][data-nav]{background:transparent;border-color:transparent;font-weight:500;padding:0 10px}
+[data-newsx] [data-nx-pg][data-nav]:hover:not(:disabled){border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+[data-newsx] [data-nx-pg]:disabled{opacity:.35;cursor:default}
+[data-newsx] [data-nx-ell]{min-width:26px;text-align:center;color:#7C766A;font:600 13px/1 'Archivo',sans-serif}
+[data-newsx] [data-nx-top][data-solo="true"]{grid-template-columns:minmax(0,1fr)}
+@media (min-width:641px){[data-newsx] [data-nx-top][data-solo="true"] [data-nx-feat]{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}[data-newsx] [data-nx-top][data-solo="true"] [data-nx-feat] [data-nx-meta]{margin-top:0}}
+@media (max-width:1100px) and (min-width:641px){
+  [data-newsx] [data-nx-top]{grid-template-columns:1fr;gap:48px}
+  [data-newsx] [data-nx-feat]{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+  [data-newsx] [data-nx-feat] [data-nx-meta]{margin-top:0}
+  [data-newsx] [data-nx-grid]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  [data-newsx] [data-nx-top]{grid-template-columns:1fr;gap:40px}
+  [data-newsx] [data-nx-side],[data-newsx] [data-nx-grid]{grid-template-columns:1fr;gap:40px}
+  [data-newsx] [data-nx-filter]{gap:24px;margin:0 -20px 32px;padding:0 20px}
+  [data-newsx] [data-nx-h]{margin-top:56px}
+}
 @media (max-width:1080px){[data-routes]{grid-template-columns:1fr 1fr!important}}
 @media (max-width:1080px){[data-featured]{grid-template-columns:1fr 1fr!important}}
 @media (max-width:1080px){[data-people]{grid-template-columns:1fr 1fr!important}[data-rentgrid]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
@@ -2723,7 +2768,7 @@ image-slot[data-logo]:hover::part(empty){opacity:1}
 </sc-if>
 
 <sc-if value="{{ isNieuws }}" hint-placeholder-val="{{ false }}">
-<div>
+<div data-newsx="">
   <section style="border-bottom:1px solid #EFECE6">
     <div style="max-width:1420px;margin:0 auto;padding:56px 70px 64px">
       <nav style="display:flex;align-items:center;gap:10px;font:400 13px/1 'Archivo',sans-serif;color:#7C766A;flex-wrap:wrap">
@@ -2739,44 +2784,73 @@ image-slot[data-logo]:hover::part(empty){opacity:1}
     </div>
   </section>
   <section>
-    <div data-newsteaser="" data-newsgrid="" style="max-width:1420px;margin:0 auto;padding:64px 70px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px">
-      <sc-for list="{{ news }}" as="n" hint-placeholder-count="6">
-        <article onClick="{{ n.open }}" onMouseEnter="{{ hoverIn }}" onMouseLeave="{{ hoverOut }}" style="background:#ffffff;border:1px solid #E2DED7;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,border-color .28s">
-          <!-- Nieuwskaart-afbeelding: object-fit:contain (zie photoEl, fit:'contain'
-               hieronder) zodat de volledige bronfoto — personen, machines,
-               beursstands, tekst op de foto — altijd zichtbaar blijft, nooit
-               bijgesneden of kunstmatig ingezoomd. Vaste vakhoogte (210px) blijft
-               voor alle kaarten gelijk; de kleine binnenmarge geeft de foto rustig
-               ademruimte zonder hem klein te laten ogen. Geen data-zoom hier: de
-               afbeelding zelf zoomt niet mee bij hover (alleen de kaart licht op),
-               zodat hij ook tijdens hover volledig herkenbaar blijft.
-               Achtergrond hier bewust wit (#ffffff, niet het gebruikelijke
-               beige #EDEAE4-letterbox-token) zodat de hele kaart — inclusief
-               het vak rondom de foto — één wit geheel vormt; de foto zelf
-               (fit, grootte, croppinggedrag) verandert hierdoor niet. -->
-          <div style="height:210px;overflow:hidden;background:#ffffff;padding:10px;box-sizing:border-box">
-            <sc-if value="{{ n.hasImg }}" hint-placeholder-val="{{ false }}"><div style="width:100%;height:100%">{{ n.imgEl }}</div></sc-if>
-            <sc-if value="{{ n.noImg }}" hint-placeholder-val="{{ true }}"><div style="width:100%;height:100%"><image-slot data-shot key="{{ n.id }}" id="news-{{ n.id }}" shape="rect" placeholder="{{ n.title }}"></image-slot></div></sc-if>
-          </div>
-          <div style="padding:26px;display:flex;flex-direction:column;flex:1">
-            <div style="font:500 11px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7C766A">{{ n.date }}</div>
-            <h2 style="font:600 20px/1.28 Archivo,sans-serif;margin:12px 0 0;min-height:2.56em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2">{{ n.title }}</h2>
-            <div style="flex:1"></div>
-            <span style="display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid #F1EFEA;font:600 13px/1 'Archivo',sans-serif">{{ tr.common_lees_meer }} <span data-arrow="" style="color:#FBAE00;transition:transform .24s cubic-bezier(.2,.7,.3,1)">→</span></span>
-          </div>
-        </article>
-      </sc-for>
-    </div>
-    <div style="max-width:1420px;margin:0 auto;padding:44px 70px 100px">
-      <sc-if value="{{ newsHasPages }}" hint-placeholder-val="{{ false }}">
-        <nav aria-label="Paginering nieuwsoverzicht" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:28px;border-top:1px solid #E6E3DD">
-          <button onClick="{{ newsPrev }}" disabled="{{ newsPrevDis }}" style-hover="background:#FBAE00" style="background:#fff;border:1px solid #000;color:#000;padding:12px 16px;font:600 13px/1 'Archivo',sans-serif;cursor:pointer;transition:all .2s">← {{ tr.pagination_prev }}</button>
-          <sc-for list="{{ newsPageLinks }}" as="p" hint-placeholder-count="3">
-            <sc-if value="{{ p.ellipsis }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="min-width:44px;padding:12px 6px;text-align:center;font:600 13px/1 'Archivo',sans-serif;color:#7C766A">{{ p.n }}</span></sc-if>
-            <sc-if value="{{ p.active }}" hint-placeholder-val="{{ false }}"><button onClick="{{ p.go }}" aria-current="page" style="background:#FBAE00;border:1px solid #000;color:#000;min-width:44px;padding:12px 10px;font:600 13px/1 'Archivo',sans-serif;cursor:pointer;transition:all .2s">{{ p.n }}</button></sc-if>
-            <sc-if value="{{ p.inactive }}" hint-placeholder-val="{{ true }}"><button onClick="{{ p.go }}" style-hover="background:#FBAE00" style="background:#ffffff;border:1px solid #000;color:#000;min-width:44px;padding:12px 10px;font:600 13px/1 'Archivo',sans-serif;cursor:pointer;transition:all .2s">{{ p.n }}</button></sc-if>
+    <!-- Redactionele nieuwsindeling (zie CSS [data-newsx]): categorienavigatie
+         (alleen als artikelen een categorie hebben), uitgelicht artikel (~40%)
+         + 4 artikelen (2x2, ~60%) op pagina 1, daaronder de overige artikelen
+         in 3 kolommen met paginering. Alle kaarten zijn echte <a href>-links
+         naar /nieuws/<slug>/ (crawlbaar, werkende terugknop). Inhoud komt
+         volledig uit Component.NEWS — niets hardcoded. -->
+    <div data-newsgrid="" style="max-width:1420px;margin:0 auto;padding:44px 70px 0">
+      <sc-if value="{{ newsHasCats }}" hint-placeholder-val="{{ false }}">
+        <nav data-nx-filter="" aria-label="{{ tr.nieuws_filter_label }}">
+          <sc-for list="{{ newsCats }}" as="c" hint-placeholder-count="3">
+            <button type="button" data-nx-cat="" aria-pressed="{{ c.pressed }}" onClick="{{ c.go }}">{{ c.label }}</button>
           </sc-for>
-          <button onClick="{{ newsNext }}" disabled="{{ newsNextDis }}" style-hover="background:#FBAE00" style="background:#fff;border:1px solid #000;color:#000;padding:12px 16px;font:600 13px/1 'Archivo',sans-serif;cursor:pointer;transition:all .2s">{{ tr.pagination_next }} →</button>
+        </nav>
+      </sc-if>
+      <sc-if value="{{ newsHasTop }}" hint-placeholder-val="{{ false }}">
+        <div data-nx-top="" data-solo="{{ newsTopSolo }}">
+          <a data-nx-card="" data-nx-feat="" href="{{ newsFeat.href }}">
+            <div data-nx-img="" style="aspect-ratio:{{ newsFeat.ratio }}">{{ newsFeat.imgEl }}</div>
+            <div>
+              <div data-nx-meta=""><sc-if value="{{ newsFeat.hasCat }}" hint-placeholder-val="{{ false }}"><span data-nx-catlabel="">{{ newsFeat.cat }}</span></sc-if><time datetime="{{ newsFeat.publishedAt }}">{{ newsFeat.date }}</time></div>
+              <h2>{{ newsFeat.title }}</h2>
+              <sc-if value="{{ newsFeat.hasExcerpt }}" hint-placeholder-val="{{ false }}"><p data-nx-intro="">{{ newsFeat.excerpt }}</p></sc-if>
+              <span data-nx-more="">{{ tr.common_lees_meer }} <span data-nx-arrow="" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <sc-if value="{{ newsHasSide }}" hint-placeholder-val="{{ false }}">
+            <div data-nx-side="">
+              <sc-for list="{{ newsSide }}" as="n" hint-placeholder-count="4">
+          <a data-nx-card="" href="{{ n.href }}">
+            <div data-nx-img="">{{ n.imgEl }}</div>
+            <div>
+              <div data-nx-meta=""><sc-if value="{{ n.hasCat }}" hint-placeholder-val="{{ false }}"><span data-nx-catlabel="">{{ n.cat }}</span></sc-if><time datetime="{{ n.publishedAt }}">{{ n.date }}</time></div>
+              <h2>{{ n.title }}</h2>
+              <span data-nx-more="">{{ tr.common_lees_meer }} <span data-nx-arrow="" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ newsHasRest }}" hint-placeholder-val="{{ false }}">
+        <h2 data-nx-h="" data-first="{{ newsRestFirst }}">{{ tr.nieuws_meer }}</h2>
+        <div data-nx-grid="">
+          <sc-for list="{{ newsRest }}" as="n" hint-placeholder-count="6">
+          <a data-nx-card="" href="{{ n.href }}">
+            <div data-nx-img="">{{ n.imgEl }}</div>
+            <div>
+              <div data-nx-meta=""><sc-if value="{{ n.hasCat }}" hint-placeholder-val="{{ false }}"><span data-nx-catlabel="">{{ n.cat }}</span></sc-if><time datetime="{{ n.publishedAt }}">{{ n.date }}</time></div>
+              <h3>{{ n.title }}</h3>
+              <span data-nx-more="">{{ tr.common_lees_meer }} <span data-nx-arrow="" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <div style="max-width:1420px;margin:0 auto;padding:56px 70px 100px">
+      <sc-if value="{{ newsHasPages }}" hint-placeholder-val="{{ false }}">
+        <nav data-nx-pag="" aria-label="{{ tr.nieuws_paginering }}">
+          <button type="button" data-nx-pg="" data-nav="" onClick="{{ newsPrev }}" disabled="{{ newsPrevDis }}">← {{ tr.pagination_prev }}</button>
+          <sc-for list="{{ newsPageLinks }}" as="p" hint-placeholder-count="3">
+            <sc-if value="{{ p.ellipsis }}" hint-placeholder-val="{{ false }}"><span data-nx-ell="" aria-hidden="true">{{ p.n }}</span></sc-if>
+            <sc-if value="{{ p.active }}" hint-placeholder-val="{{ false }}"><button type="button" data-nx-pg="" aria-current="page" onClick="{{ p.go }}">{{ p.n }}</button></sc-if>
+            <sc-if value="{{ p.inactive }}" hint-placeholder-val="{{ true }}"><button type="button" data-nx-pg="" onClick="{{ p.go }}">{{ p.n }}</button></sc-if>
+          </sc-for>
+          <button type="button" data-nx-pg="" data-nav="" onClick="{{ newsNext }}" disabled="{{ newsNextDis }}">{{ tr.pagination_next }} →</button>
         </nav>
       </sc-if>
     </div>
@@ -18625,7 +18699,7 @@ class Component extends DCLogic {
       over_hero_eyebrow:'Familiebedrijf sinds 1957 · Geldermalsen', over_hero_sub_line1:'Familiebedrijf sinds 1957, gestart in Geldermalsen.', over_hero_sub_line2:'Machines, service en onderdelen.',
       werken_h1:'Echte vakmensen met passie voor deze sector',
       h2_meer_fotos:'Meer foto\'s', h2_meer_weten:'Meer weten?', h2_vacatures:'Vacatures', h2_solliciteren:'Solliciteren', h2_geleverde_machines:'Geleverde machines',
-      nieuws_eyebrow:'Over ons · nieuws', nieuws_intro:'Nieuwe machines in het programma, leveringen, beurzen en ontwikkelingen binnen het bedrijf.', common_lees_meer:'Lees meer', toc_inhoud:'Inhoud', article_meerweten_text:'Bekijk het actuele machineaanbod of neem contact op met onze sales- of servicecollega\'s.', article_terug_nieuws:'Terug naar nieuws', article_terug_geleverd:'Terug naar geleverde machines', article_hoofdafbeelding_placeholder:'Hoofdafbeelding bij dit bericht',
+      nieuws_eyebrow:'Over ons · nieuws', nieuws_alle:'Alle berichten', nieuws_meer:'Meer nieuws', nieuws_filter_label:'Nieuws filteren op categorie', nieuws_paginering:'Paginering nieuwsoverzicht', nieuws_intro:'Nieuwe machines in het programma, leveringen, beurzen en ontwikkelingen binnen het bedrijf.', common_lees_meer:'Lees meer', toc_inhoud:'Inhoud', article_meerweten_text:'Bekijk het actuele machineaanbod of neem contact op met onze sales- of servicecollega\'s.', article_terug_nieuws:'Terug naar nieuws', article_terug_geleverd:'Terug naar geleverde machines', article_hoofdafbeelding_placeholder:'Hoofdafbeelding bij dit bericht',
       apply_err_no_cv:'Voeg uw cv toe als PDF of DOCX.', apply_err_filetype:'Alleen PDF- of DOCX-bestanden zijn toegestaan.', apply_err_filesize:'Het bestand is groter dan 10 MB. Verklein het cv en probeer het opnieuw.', apply_err_required:'Vul alle verplichte velden in.', apply_err_submit_failed:'Versturen is niet gelukt. Probeer het opnieuw of mail uw sollicitatie naar johandeleeuw@wimvanbreda.nl.', widget_err_submit_failed:'Verzenden is niet gelukt. Probeer het opnieuw of bel ons op +31(0)345 58 50 50.', widget_err_name_required:'Vul uw naam in.', widget_err_contact_required:'Vul uw e-mailadres of telefoonnummer in.', widget_err_contact_invalid:'Vul een geldig e-mailadres of telefoonnummer in.', vac_thanks_title:'Bedankt voor uw sollicitatie', vac_thanks_text:'We hebben uw sollicitatie goed ontvangen. We nemen contact met u op zodra we deze hebben bekeken.', vac_form_intro:'Stuur je gegevens, motivatie en cv. Wij nemen contact op zodra we je sollicitatie hebben bekeken.', vac_voornaam:'Voornaam', vac_achternaam:'Achternaam', vac_email:'E-mailadres', vac_telefoon:'Telefoonnummer', vac_motivatie:'Motivatie', vac_cv_upload:'CV uploaden', vac_cv_hint:'PDF of DOCX, maximaal 10 MB.', vac_privacy_note:'Wij gebruiken je gegevens en cv uitsluitend voor deze sollicitatieprocedure en bewaren ze niet langer dan nodig. Zie ons privacybeleid.', vac_versturen:'Verstuur sollicitatie', vac_versturen_busy:'Versturen…', mag_pdf_replace:'Vervang pdf', mag_pdf_upload:'Upload pdf', mag_pdf_default_note:'Alleen application/pdf. De cover hierboven blijft een afbeeldingsveld.', mag_pdf_err:'Alleen pdf-bestanden zijn toegestaan (application/pdf).',
       geleverd_eyebrow:'Over ons · geleverd', geleverd_intro:'Machines die recent hun weg naar onze klanten vonden. Een beeld van wat wij leveren en waar het werk gebeurt.', geleverd_op:'Geleverd op',
       magazines_eyebrow:'Over ons · magazines', magazines_intro:'Onze uitgaven met machinenieuws, klantverhalen uit de praktijk en achtergronden over het werk in weg, berm en sloot.', mag_lees:'Lees magazine', mag_editie_prefix:'Editie', mag_bekijk:'Bekijk magazine', mag_download:'Download magazine', mag_nopdf_text:'Het pdf-bestand van deze editie wordt nog gekoppeld. Zodra het magazine in het CMS is geüpload, verschijnt hier de knop {{btn}}.', mag_terug:'Terug naar magazines',
@@ -18691,7 +18765,7 @@ class Component extends DCLogic {
       over_hero_eyebrow:'Family business since 1957 · Geldermalsen', over_hero_sub_line1:'Family business since 1957, started in Geldermalsen.', over_hero_sub_line2:'Machines, service and parts.',
       werken_h1:'Real professionals with a passion for this sector',
       h2_meer_fotos:'More photos', h2_meer_weten:'Want to know more?', h2_vacatures:'Vacancies', h2_solliciteren:'Apply', h2_geleverde_machines:'Delivered machines',
-      nieuws_eyebrow:'About us · news', nieuws_intro:'New machines in the range, deliveries, trade shows and developments within the company.', common_lees_meer:'Read more', toc_inhoud:'Contents', article_meerweten_text:'Browse our current machine range or get in touch with our sales or service colleagues.', article_terug_nieuws:'Back to news', article_terug_geleverd:'Back to delivered machines', article_hoofdafbeelding_placeholder:'Main image for this article',
+      nieuws_eyebrow:'About us · news', nieuws_alle:'All posts', nieuws_meer:'More news', nieuws_filter_label:'Filter news by category', nieuws_paginering:'News overview pagination', nieuws_intro:'New machines in the range, deliveries, trade shows and developments within the company.', common_lees_meer:'Read more', toc_inhoud:'Contents', article_meerweten_text:'Browse our current machine range or get in touch with our sales or service colleagues.', article_terug_nieuws:'Back to news', article_terug_geleverd:'Back to delivered machines', article_hoofdafbeelding_placeholder:'Main image for this article',
       apply_err_no_cv:'Please attach your CV as a PDF or DOCX.', apply_err_filetype:'Only PDF or DOCX files are allowed.', apply_err_filesize:'The file is larger than 10 MB. Please reduce the CV\'s size and try again.', apply_err_required:'Please fill in all required fields.', apply_err_submit_failed:'Sending failed. Please try again or email your application to johandeleeuw@wimvanbreda.nl.', widget_err_submit_failed:'Sending failed. Please try again or call us on +31(0)345 58 50 50.', widget_err_name_required:'Please enter your name.', widget_err_contact_required:'Please enter your email address or phone number.', widget_err_contact_invalid:'Please enter a valid email address or phone number.', vac_thanks_title:'Thank you for your application', vac_thanks_text:'We have received your application. We\'ll contact you once we\'ve reviewed it.', vac_form_intro:'Send us your details, motivation and CV. We\'ll get in touch once we\'ve reviewed your application.', vac_voornaam:'First name', vac_achternaam:'Last name', vac_email:'Email address', vac_telefoon:'Phone number', vac_motivatie:'Motivation', vac_cv_upload:'Upload CV', vac_cv_hint:'PDF or DOCX, maximum 10 MB.', vac_privacy_note:'We use your details and CV solely for this application process and don\'t keep them longer than necessary. See our privacy policy.', vac_versturen:'Send application', vac_versturen_busy:'Sending…', mag_pdf_replace:'Replace PDF', mag_pdf_upload:'Upload PDF', mag_pdf_default_note:'PDF files only. The cover above remains an image field.', mag_pdf_err:'Only PDF files are allowed.',
       geleverd_eyebrow:'About us · delivered', geleverd_intro:'Machines that recently found their way to our customers. A picture of what we supply and where the work happens.', geleverd_op:'Delivered on',
       magazines_eyebrow:'About us · magazines', magazines_intro:'Our publications with machine news, real-world customer stories and background on work on roads, verges and ditches.', mag_lees:'Read magazine', mag_editie_prefix:'Edition', mag_bekijk:'View magazine', mag_download:'Download magazine', mag_nopdf_text:'The PDF for this edition hasn\'t been linked yet. Once the magazine has been uploaded in the CMS, the {{btn}} button will appear here.', mag_terug:'Back to magazines',
@@ -18757,7 +18831,7 @@ class Component extends DCLogic {
       over_hero_eyebrow:'Familienunternehmen seit 1957 · Geldermalsen', over_hero_sub_line1:'Familienunternehmen seit 1957, gegründet in Geldermalsen.', over_hero_sub_line2:'Maschinen, Service und Ersatzteile.',
       werken_h1:'Echte Fachleute mit Leidenschaft für diese Branche',
       h2_meer_fotos:'Weitere Fotos', h2_meer_weten:'Mehr erfahren?', h2_vacatures:'Stellenangebote', h2_solliciteren:'Bewerben', h2_geleverde_machines:'Gelieferte Maschinen',
-      nieuws_eyebrow:'Über uns · Neuigkeiten', nieuws_intro:'Neue Maschinen im Programm, Lieferungen, Messen und Entwicklungen im Unternehmen.', common_lees_meer:'Weiterlesen', toc_inhoud:'Inhalt', article_meerweten_text:'Sehen Sie sich unser aktuelles Maschinenangebot an oder nehmen Sie Kontakt mit unseren Vertriebs- oder Servicekollegen auf.', article_terug_nieuws:'Zurück zu den Neuigkeiten', article_terug_geleverd:'Zurück zu den gelieferten Maschinen', article_hoofdafbeelding_placeholder:'Hauptbild zu diesem Beitrag',
+      nieuws_eyebrow:'Über uns · Neuigkeiten', nieuws_alle:'Alle Beiträge', nieuws_meer:'Weitere Neuigkeiten', nieuws_filter_label:'Neuigkeiten nach Kategorie filtern', nieuws_paginering:'Seitennavigation Neuigkeiten', nieuws_intro:'Neue Maschinen im Programm, Lieferungen, Messen und Entwicklungen im Unternehmen.', common_lees_meer:'Weiterlesen', toc_inhoud:'Inhalt', article_meerweten_text:'Sehen Sie sich unser aktuelles Maschinenangebot an oder nehmen Sie Kontakt mit unseren Vertriebs- oder Servicekollegen auf.', article_terug_nieuws:'Zurück zu den Neuigkeiten', article_terug_geleverd:'Zurück zu den gelieferten Maschinen', article_hoofdafbeelding_placeholder:'Hauptbild zu diesem Beitrag',
       apply_err_no_cv:'Bitte fügen Sie Ihren Lebenslauf als PDF oder DOCX hinzu.', apply_err_filetype:'Es sind nur PDF- oder DOCX-Dateien zulässig.', apply_err_filesize:'Die Datei ist größer als 10 MB. Verkleinern Sie den Lebenslauf und versuchen Sie es erneut.', apply_err_required:'Bitte füllen Sie alle Pflichtfelder aus.', apply_err_submit_failed:'Das Senden ist fehlgeschlagen. Versuchen Sie es erneut oder senden Sie Ihre Bewerbung per E-Mail an johandeleeuw@wimvanbreda.nl.', widget_err_submit_failed:'Das Senden ist fehlgeschlagen. Versuchen Sie es erneut oder rufen Sie uns unter +31(0)345 58 50 50 an.', widget_err_name_required:'Bitte geben Sie Ihren Namen ein.', widget_err_contact_required:'Bitte geben Sie Ihre E-Mail-Adresse oder Telefonnummer ein.', widget_err_contact_invalid:'Bitte geben Sie eine gültige E-Mail-Adresse oder Telefonnummer ein.', vac_thanks_title:'Vielen Dank für Ihre Bewerbung', vac_thanks_text:'Wir haben Ihre Bewerbung erhalten. Wir melden uns bei Ihnen, sobald wir sie geprüft haben.', vac_form_intro:'Senden Sie uns Ihre Daten, Ihr Motivationsschreiben und Ihren Lebenslauf. Wir melden uns, sobald wir Ihre Bewerbung geprüft haben.', vac_voornaam:'Vorname', vac_achternaam:'Nachname', vac_email:'E-Mail-Adresse', vac_telefoon:'Telefonnummer', vac_motivatie:'Motivationsschreiben', vac_cv_upload:'Lebenslauf hochladen', vac_cv_hint:'PDF oder DOCX, maximal 10 MB.', vac_privacy_note:'Wir verwenden Ihre Daten und Ihren Lebenslauf ausschließlich für dieses Bewerbungsverfahren und speichern sie nicht länger als nötig. Siehe unsere Datenschutzrichtlinie.', vac_versturen:'Bewerbung senden', vac_versturen_busy:'Wird gesendet…', mag_pdf_replace:'PDF ersetzen', mag_pdf_upload:'PDF hochladen', mag_pdf_default_note:'Nur PDF-Dateien. Das Cover oben bleibt ein Bildfeld.', mag_pdf_err:'Es sind nur PDF-Dateien zulässig.',
       geleverd_eyebrow:'Über uns · geliefert', geleverd_intro:'Maschinen, die kürzlich ihren Weg zu unseren Kunden gefunden haben. Ein Einblick, was wir liefern und wo die Arbeit stattfindet.', geleverd_op:'Geliefert am',
       magazines_eyebrow:'Über uns · Magazine', magazines_intro:'Unsere Ausgaben mit Maschinennews, Kundengeschichten aus der Praxis und Hintergründen zur Arbeit an Straßen, Böschungen und Gräben.', mag_lees:'Magazin lesen', mag_editie_prefix:'Ausgabe', mag_bekijk:'Magazin ansehen', mag_download:'Magazin herunterladen', mag_nopdf_text:'Die PDF-Datei dieser Ausgabe wird noch verknüpft. Sobald das Magazin im CMS hochgeladen ist, erscheint hier die Schaltfläche {{btn}}.', mag_terug:'Zurück zu den Magazinen',
@@ -20350,6 +20424,63 @@ class Component extends DCLogic {
     if (lang === 'de') return day+'. '+Component.MONTHS_DE[idx]+' '+year;
     return dateStr;
   }
+  // Weergavenaam van een nieuwscategorie (sleutel = NL-waarde uit het veld
+  // `categorie`). Vertaling optioneel via NEWS_I18N[id][lang].categorie.
+  newsCatLabel(key){
+    const lang = this.state.lang;
+    if (lang === 'nl') return key;
+    const hit = Component.NEWS.find(n=>[].concat(n.categorie||[]).includes(key) && Component.NEWS_I18N[n.id] && Component.NEWS_I18N[n.id][lang] && Component.NEWS_I18N[n.id][lang].categorie);
+    if (!hit) return key;
+    const keys = [].concat(hit.categorie), vals = [].concat(Component.NEWS_I18N[hit.id][lang].categorie);
+    return vals[keys.indexOf(key)] || key;
+  }
+
+  // Eén nieuwskaart voor het overzicht. Beeld: nooit uitgerekt, nooit
+  // afgeronde hoeken. Uitgelicht ('feat'): vak volgt de eigen verhouding van
+  // de foto (begrensd tussen 5:4 en 16:9) zodat de foto vrijwel altijd
+  // volledig en groot zichtbaar is. Overige kaarten: vast 16:10-vak voor een
+  // rustig raster; 'cover' alleen als er niets wezenlijks wegvalt (zie
+  // hieronder), anders 'contain' op de neutrale
+  // #EDEAE4-achtergrond zodat machines/personen/logo's niet worden
+  // afgesneden. Lazy loading behalve voor het uitgelichte artikel en de
+  // eerste rij ernaast (eerste viewport).
+  newsCard(raw, kind, idx){
+    const s = this.state;
+    const n = this.trNewsArticle(raw);
+    const cats = [].concat(raw.categorie||[]).filter(Boolean);
+    const hasImg = !!n.img && !(s.badImgs && s.badImgs[n.img]);
+    const r = (raw.imgW && raw.imgH) ? raw.imgW/raw.imgH : null;
+    const BOX = 1.6;
+    let ratio = '16 / 10', fit = 'contain';
+    if (kind === 'feat'){
+      const fr = r ? Math.min(1.78, Math.max(1.25, r)) : 4/3;
+      ratio = fr.toFixed(3);
+      fit = (r && Math.abs(r/fr - 1) <= 0.02) ? 'cover' : 'contain';
+    } else if (r){
+      // Smaller dan het vak: hooguit 10% van boven/onder (lucht/grond)
+      // wegsnijden. Breder dan het vak: zijkanten bevatten vaak machines of
+      // logo's, dus daar maximaal 3% — anders contain.
+      const d = r/BOX;
+      if ((d <= 1 && d >= 0.90) || (d > 1 && d <= 1.03)) fit = 'cover';
+    }
+    const eager = kind === 'feat' || (kind === 'side' && idx < 2 && s.nieuwsPage <= 1);
+    let excerpt = '';
+    if (kind === 'feat'){
+      const firstP = (n.body||[]).find(b=>b && b.t==='p' && typeof b.v==='string');
+      excerpt = n.intro || (firstP ? firstP.v : '') || raw.metaDescription || '';
+      if (excerpt.length > 260){ excerpt = excerpt.slice(0, 260).replace(/\s+\S*$/, '') + '…'; }
+    }
+    return Object.assign({}, n, {
+      key: raw.id,
+      href: '/nieuws/' + raw.slug + '/',
+      cat: cats.length ? this.newsCatLabel(cats[0]) : '', hasCat: cats.length>0,
+      ratio, excerpt, hasExcerpt: !!excerpt,
+      imgEl: hasImg
+        ? this.photoEl({src:n.img, alt:n.title}, n.title, {lazy: !eager, priority: kind==='feat' ? 'high' : 'auto', fit, width: raw.imgW, height: raw.imgH})
+        : React.createElement('image-slot', {'data-shot':'', id:'news-'+raw.id, shape:'rect', placeholder:n.title})
+    });
+  }
+
   trNewsArticle(art){
     if (!art) return art;
     const lang = this.state.lang;
@@ -20557,12 +20688,23 @@ class Component extends DCLogic {
     const magTotalPages = Math.max(1, Math.ceil(Component.MAGAZINES.length/MAG_PER));
     const magPage = Math.min(Math.max(1, s.magPage||1), magTotalPages);
     const magPageItems = Component.MAGAZINES.slice((magPage-1)*MAG_PER, magPage*MAG_PER);
-    // Nieuwsoverzicht: max. 6 artikelen per pagina, nieuwste publicatiedatum eerst.
-    const NEWS_PER = 6;
+    // Nieuwsoverzicht: nieuwste publicatiedatum eerst. Pagina 1 toont bovenaan
+    // het uitgelichte artikel (meest recente) + 4 artikelen ernaast; de overige
+    // artikelen (nooit dezelfde als bovenaan) staan daaronder, max. 6 per
+    // pagina. Categorieën komen uit het optionele veld `categorie` (string of
+    // array, NL-waarde = filtersleutel) van de artikelen zelf — niets hardcoded.
+    // Vertaalde weergavenaam optioneel via NEWS_I18N[id][lang].categorie.
+    const NEWS_TOP = 5, NEWS_PER = 6;
+    const newsCatsOf = (n)=>[].concat(n.categorie||[]).filter(Boolean);
     const newsSorted = Component.NEWS.slice().sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||'')));
-    const newsTotalPages = Math.max(1, Math.ceil(newsSorted.length/NEWS_PER));
+    const newsCatKeys = Array.from(new Set([].concat.apply([], newsSorted.map(newsCatsOf))));
+    const newsCat = (s.newsCat && newsCatKeys.includes(s.newsCat)) ? s.newsCat : null;
+    const newsFiltered = newsCat ? newsSorted.filter(n=>newsCatsOf(n).includes(newsCat)) : newsSorted;
+    const newsTopItems = newsFiltered.slice(0, NEWS_TOP);
+    const newsRestAll = newsFiltered.slice(NEWS_TOP);
+    const newsTotalPages = Math.max(1, Math.ceil(newsRestAll.length/NEWS_PER));
     const nieuwsPage = Math.min(Math.max(1, s.nieuwsPage||1), newsTotalPages);
-    const newsPageItems = newsSorted.slice((nieuwsPage-1)*NEWS_PER, nieuwsPage*NEWS_PER);
+    const newsRestItems = newsRestAll.slice((nieuwsPage-1)*NEWS_PER, nieuwsPage*NEWS_PER);
     const mag = Component.MAGAZINES.find(x=>x.id===s.param) || null;
     // Magazine-pdf: geüpload bestand heeft voorrang op de vaste pdf uit de data (CMS-veld)
     const magUp = mag ? s.magPdfs[mag.id] : null;
@@ -20811,22 +20953,20 @@ class Component extends DCLogic {
       goWerken: ()=>this.nav('werken'),
       goGeleverd: ()=>this.nav('geleverd'),
       goMagazines: ()=>this.nav('magazines'),
-      news: newsPageItems.map(n=>{
-        n = this.trNewsArticle(n);
-        const hasImg = !!n.img && !(s.badImgs && s.badImgs[n.img]);
-        return Object.assign({},n,{
-          open: ()=>this.nav('nieuwsitem',n.id),
-          hasImg, noImg: !hasImg,
-          // fit:'contain' i.p.v. 'cover': toont de volledige nieuwsfoto binnen
-          // het vak (geen bijsnijden/inzoomen) — zie de nieuwskaart-template
-          // hierboven voor de bijbehorende vaste vakhoogte + binnenmarge.
-          // n.cardFit: optionele per-artikel override (bv. een liggende foto die
-          // zelf al de juiste beeldverhouding heeft en het vak mag vullen).
-          // Ontbreekt dat veld, dan blijft 'contain' het standaardgedrag voor
-          // alle overige nieuwsartikelen.
-          imgEl: hasImg ? this.photoEl({src:n.img, alt:n.title}, n.title, {lazy:true, fit: n.cardFit || 'contain'}) : null
-        });
-      }),
+      // Nieuwskaarten (zie newsCard() voor beeld-fit en -verhouding).
+      newsHasCats: newsCatKeys.length>0,
+      newsCats: [{key:'', label:this.t('nieuws_alle')}].concat(newsCatKeys.map(k=>({key:k, label:this.newsCatLabel(k)}))).map(c=>({
+        label: c.label, pressed: String((c.key||null)===newsCat),
+        go: ()=>this.setState({newsCat: c.key||null, nieuwsPage:1})
+      })),
+      newsHasTop: nieuwsPage===1 && newsTopItems.length>0,
+      newsFeat: newsTopItems.length ? this.newsCard(newsTopItems[0], 'feat') : {},
+      newsHasSide: newsTopItems.length>1,
+      newsTopSolo: String(newsTopItems.length===1),
+      newsSide: newsTopItems.slice(1).map((n,i)=>this.newsCard(n, 'side', i)),
+      newsHasRest: newsRestItems.length>0,
+      newsRestFirst: String(!(nieuwsPage===1 && newsTopItems.length>0)),
+      newsRest: newsRestItems.map(n=>this.newsCard(n, 'grid')),
       newsHasPages: newsTotalPages>1,
       newsPageLinks: this.pageLinks(newsTotalPages, nieuwsPage, (p)=>this.goToPage('nieuwsPage', p, '[data-newsgrid]')),
       newsPrevDis: nieuwsPage<=1, newsNextDis: nieuwsPage>=newsTotalPages,
