@@ -206,6 +206,9 @@ a:active{color:#111214}
 @media (max-width:1080px){[data-people]{grid-template-columns:1fr 1fr!important}[data-rentgrid]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:680px){[data-rentgrid]{grid-template-columns:1fr!important}}
 @media (max-width:980px){[data-filterbar]{display:none!important}[data-filterbar][data-open]{display:block!important;background:#fff;border:1px solid #E2DED7;padding:8px 22px 22px;margin-bottom:8px;max-height:70vh!important;min-width:0!important}}
+/* Medewerkerskaarten: naam in gewone schrijfwijze (niet de sitebrede
+   hoofdletterregel voor h3). Alleen binnen [data-personcard]. */
+[data-personcard] h3{text-transform:none!important}
 @media (max-width:640px){[data-people]{grid-template-columns:1fr!important}[data-tabs]>button{padding:13px 18px!important;font-size:14px!important}}
 @media (max-width:640px){[data-sitemapcols]{columns:1!important}}
 [data-facet]::-webkit-scrollbar{width:6px}[data-facet]::-webkit-scrollbar-thumb{background:#D9D5CD;border-radius:3px}[data-facet]::-webkit-scrollbar-track{background:transparent}
@@ -2475,31 +2478,29 @@ image-slot[data-logo]:hover::part(empty){opacity:1}
         </sc-for>
       </div>
 
-      <div data-people="" style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px;justify-items:stretch">
+      <div data-people="" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;justify-items:stretch">
         <sc-for list="{{ people }}" as="p" hint-placeholder-count="6">
-          <article onMouseEnter="{{ hoverIn }}" onMouseLeave="{{ hoverOut }}" style="background:#fff;border:1px solid #E2DED7;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 2px rgba(17,18,20,.04);transition:transform .24s cubic-bezier(.2,.7,.3,1),box-shadow .24s">
-            <div style="aspect-ratio:4/5;overflow:hidden;background:#FBAE00"><div data-zoom="" style="width:100%;height:100%;transition:transform .45s cubic-bezier(.2,.7,.3,1)">
+          <!-- Medewerkerskaart (zelfde ontwerp als de contactpagina van de
+               webshop): vierkante foto (1:1, bovenkant van het portret
+               blijft zichtbaar), subtiel afgeronde hoeken, naam + functie
+               direct onder elkaar, dunne lijn boven de contactgegevens en
+               telefoon-/e-mailiconen. Het contactblok staat onderaan de
+               kaart (margin-top:auto), zodat lijnen en iconen binnen een
+               rij gelijk uitlijnen zonder lege plaatshouderregels. -->
+          <article data-personcard="" onMouseEnter="{{ hoverIn }}" onMouseLeave="{{ hoverOut }}" style="background:#fff;border-radius:6px;display:flex;flex-direction:column;overflow:hidden;transition:transform .24s cubic-bezier(.2,.7,.3,1),box-shadow .24s">
+            <div style="aspect-ratio:1/1;overflow:hidden;background:#FBAE00"><div data-zoom="" style="width:100%;height:100%;transition:transform .45s cubic-bezier(.2,.7,.3,1)">
               <sc-if value="{{ p.hasPhotoImg }}" hint-placeholder-val="{{ true }}">{{ p.photoImgEl }}</sc-if>
               <sc-if value="{{ p.noPhotoImg }}" hint-placeholder-val="{{ false }}"><image-slot data-shot key="{{ p.id }}" id="mw-{{ p.id }}" shape="rect" placeholder="{{ p.naam }} — portret"></image-slot></sc-if>
             </div></div>
-            <div style="padding:26px;display:flex;flex-direction:column;flex:1">
-              <div style="font:500 11px/1 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7C766A">{{ p.afdeling }}</div>
-              <h3 style="font:600 20px/1.25 Archivo,sans-serif;margin:9px 0 0;min-height:calc(1.25em*2)">{{ p.naam }}</h3>
-              <div style="font:400 14px/1.5 'Archivo',sans-serif;color:#6E6A63;margin-top:7px;min-height:calc(1.5em*3)">{{ p.functie }}</div>
-              <!-- Geen flex:1-vulblok meer tussen functie en de scheidingslijn:
-                   naam (min-height 2 regels) + functie (min-height 3 regels) +
-                   contactblok (altijd 3 rijen, ook onzichtbare plaatshouders
-                   via hasMobiel/noMobiel en hasEmail/noEmail) geven al een
-                   volledig voorspelbare, gelijke kaarthoogte — de vulblok was
-                   dus overbodig en zorgde er juist voor dat de ruimte boven
-                   het lijntje (margin-top hieronder) veel groter uitviel dan
-                   de ruimte eronder (padding-top). Nu identiek: 18px/18px. -->
-              <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;padding-top:18px;border-top:1px solid #F1EFEA">
-                <sc-if value="{{ p.hasMobiel }}" hint-placeholder-val="{{ false }}"><a href="{{ p.mobielHref }}" style="display:flex;align-items:center;gap:10px;font:400 14px/1.4 'Archivo',sans-serif"><span aria-hidden="true" style="width:6px;height:6px;flex:0 0 6px;background:#C00020"></span>{{ p.mobiel }}</a></sc-if>
-                <sc-if value="{{ p.noMobiel }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="display:flex;align-items:center;gap:10px;font:400 14px/1.4 'Archivo',sans-serif;visibility:hidden"><span style="width:6px;height:6px;flex:0 0 6px"></span>&nbsp;</div></sc-if>
-                <a href="tel:+31345585050" style="display:flex;align-items:center;gap:10px;font:400 14px/1.4 'Archivo',sans-serif"><span aria-hidden="true" style="width:6px;height:6px;flex:0 0 6px;background:#C00020"></span>+31(0)345 58 50 50</a>
-                <sc-if value="{{ p.hasEmail }}" hint-placeholder-val="{{ true }}"><a href="mailto:{{ p.email }}" style="display:flex;align-items:center;gap:10px;font:400 14px/1.4 'Archivo',sans-serif;word-break:break-all"><span aria-hidden="true" style="width:6px;height:6px;flex:0 0 6px;background:#C00020"></span>{{ p.email }}</a></sc-if>
-                <sc-if value="{{ p.noEmail }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="display:flex;align-items:center;gap:10px;font:400 14px/1.4 'Archivo',sans-serif;visibility:hidden"><span style="width:6px;height:6px;flex:0 0 6px"></span>&nbsp;</div></sc-if>
+            <div style="padding:18px 20px 20px;display:flex;flex-direction:column;flex:1">
+              <h3 style="font:700 22px/1.2 Archivo,sans-serif;color:#1A1A1A;margin:0">{{ p.naam }}</h3>
+              <div style="font:400 14px/1.45 'Archivo',sans-serif;color:#5C5C5C;margin-top:6px">{{ p.functie }}</div>
+              <div style="margin-top:auto;padding-top:20px">
+                <div style="display:flex;flex-direction:column;gap:14px;padding-top:20px;border-top:1px solid #E6E6E6">
+                  <sc-if value="{{ p.hasMobiel }}" hint-placeholder-val="{{ false }}"><a href="{{ p.mobielHref }}" style="display:flex;align-items:center;gap:10px;font:500 14px/1.3 'Archivo',sans-serif;color:#1A1A1A;text-decoration:none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 16px"><rect x="6" y="2.5" width="12" height="19" rx="2"></rect><path d="M11 18.5h2"></path></svg>{{ p.mobiel }}</a></sc-if>
+                  <a href="tel:+31345585050" style="display:flex;align-items:center;gap:10px;font:500 14px/1.3 'Archivo',sans-serif;color:#1A1A1A;text-decoration:none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 16px"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>+31 (0)345 58 50 50</a>
+                  <sc-if value="{{ p.hasEmail }}" hint-placeholder-val="{{ true }}"><a href="mailto:{{ p.email }}" style="display:flex;align-items:center;gap:10px;font:500 14px/1.3 'Archivo',sans-serif;color:#1A1A1A;text-decoration:none;word-break:break-all"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 16px"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"></rect><path d="m3 6 9 7 9-7"></path></svg>{{ p.email }}</a></sc-if>
+                </div>
               </div>
             </div>
           </article>
@@ -21474,7 +21475,7 @@ class Component extends DCLogic {
         photoSrc,
         hasPhotoImg: !!photoSrc,
         noPhotoImg: !photoSrc,
-        photoImgEl: photoSrc ? this.photoEl({src:photoSrc}, p.naam+' — portret', {lazy:true, fit:'cover'}) : null,
+        photoImgEl: photoSrc ? this.photoEl({src:photoSrc}, p.naam+' — portret', {lazy:true, fit:'cover', objectPosition:'center top'}) : null,
         hasMobiel: !!p.mobiel,
         noMobiel: !p.mobiel,
         mobielHref: p.mobiel ? ('tel:'+p.mobiel.replace(/\(0\)/g,'').replace(/[^0-9+]/g,'')) : '',
